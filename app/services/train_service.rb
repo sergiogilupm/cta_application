@@ -10,8 +10,7 @@ class TrainService
   end
 
   def api_key
-    '5cec5abdfba946af8afb0598606440bd'
-      #ENV['PIXELPEEPER_API_KEY']
+    ENV['CTA_API_KEY']
   end
 
   def base_path
@@ -20,7 +19,6 @@ class TrainService
 
   def get_train_details
     url = "#{ base_path }&runnumber=#{ @train_number }&outputType=JSON"
-    byebug
     response = self.class.get(url)
     #train_details = process_response(response.body)
     return response.body
